@@ -81,6 +81,27 @@ function atelier_sanitize_social_url($value): string {
     return esc_url_raw($value, ['https', 'http']);
 }
 
+function atelier_social_default_url(string $key): string {
+    return $key === 'instagram' ? 'https://www.instagram.com/volt_nova/' : '';
+}
+
+function atelier_social_url(string $key): string {
+    $default = atelier_social_default_url($key);
+    if ($key === 'instagram' && get_option('atelier_instagram_profile_version') !== '1') {
+        return $default;
+    }
+    return atelier_sanitize_social_url(get_theme_mod('atelier_social_' . $key, $default));
+}
+
+function atelier_initialize_instagram_profile(): void {
+    if (!current_user_can('manage_options') || get_option('atelier_instagram_profile_version') === '1') {
+        return;
+    }
+    set_theme_mod('atelier_social_instagram', atelier_social_default_url('instagram'));
+    update_option('atelier_instagram_profile_version', '1', false);
+}
+add_action('admin_init', 'atelier_initialize_instagram_profile');
+
 function atelier_customize(WP_Customize_Manager $customizer): void {
     $customizer->add_section('atelier_business_settings', ['title' => 'Nusiq settings', 'priority' => 160]);
     foreach (atelier_default_rates() as $currency => $default) {
@@ -92,8 +113,8 @@ function atelier_customize(WP_Customize_Manager $customizer): void {
     $customizer->add_control('atelier_rate_date', ['section' => 'atelier_business_settings', 'label' => 'Exchange-rate date', 'description' => 'Use YYYY-MM-DD. Rates are configurable planning rates, not a live currency feed.', 'type' => 'text']);
     foreach (atelier_social_networks() as $key => $name) {
         $setting = 'atelier_social_' . $key;
-        $customizer->add_setting($setting, ['default' => '', 'sanitize_callback' => 'atelier_sanitize_social_url']);
-        $customizer->add_control($setting, ['section' => 'atelier_business_settings', 'label' => $name . ' profile URL', 'description' => 'Leave blank until the studio has an approved public profile.', 'type' => 'url']);
+        $customizer->add_setting($setting, ['default' => atelier_social_default_url($key), 'sanitize_callback' => 'atelier_sanitize_social_url']);
+        $customizer->add_control($setting, ['section' => 'atelier_business_settings', 'label' => $name . ' profile URL', 'description' => 'Use an approved public profile URL. Leave blank to hide it.', 'type' => 'url']);
     }
 }
 add_action('customize_register', 'atelier_customize');

@@ -76,8 +76,8 @@ assert(read('template-parts/work.php').includes('Illustrative image'));
 assert(read('template-parts/work.php').includes('atelier_project_classification'));
 assert(!/\bNairobi\b|\bKenya\b/i.test(all),'Location-specific copy found');
 assert(!all.includes('—'),'Em dash found in PHP templates or copy');
-assert(read('functions.php').includes("ATELIER_VERSION', '0.2.4'"));
-assert(read('style.css').includes('Version: 0.2.4'));
+assert(read('functions.php').includes("ATELIER_VERSION', '0.2.5'"));
+assert(read('style.css').includes('Version: 0.2.5'));
 console.log('PASS  Location-neutral copy, portfolio transparency, accessibility and version');
 
 assert(read('header.php').includes('aria-label="Nusiq home"'));
@@ -96,5 +96,12 @@ assert(read('functions.php').includes("update_option('blogname', 'Nusiq')"));
 assert(read('style.css').includes('Theme Name: Nusiq Studio'));
 assert(read('inc/seo.php').includes('content="Nusiq"'));
 console.log('PASS  Nusiq branding, animated ripple mark, favicon and compatible title update');
-console.log('Eight theme structure checks passed.');
+assert(read('inc/settings.php').includes('https://www.instagram.com/volt_nova/'));
+assert(read('footer.php').includes('template-parts/social'));
+assert(read('template-parts/social.php').includes('atelier_social_url($key)'));
+assert(read('page-contact.php').includes("atelier_social_url('instagram')"));
+assert(read('page-contact.php').includes('Connect on Instagram'));
+assert(read('template-parts/social.php').includes('target="_blank"'));
+console.log('PASS  Shared, configurable Instagram profile in footer and Contact');
+console.log('Nine theme structure checks passed.');
 

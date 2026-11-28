@@ -5,6 +5,13 @@
     <h2>Let's start with a conversation.</h2>
     <p>Ask us a question or tell us what you have in mind. If you already have a project to plan, our estimator and detailed brief are ready for you.</p>
     <a class="button secondary" href="<?php echo esc_url(atelier_page_url('start-a-project')); ?>">Open the project brief →</a>
+    <?php $instagram_url = atelier_social_url('instagram'); ?>
+    <?php if ($instagram_url !== ''): ?>
+      <p class="contact-social-link"><a href="<?php echo esc_url($instagram_url); ?>" target="_blank" rel="noopener noreferrer" aria-label="Connect on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+        Connect on Instagram <span aria-hidden="true">↗</span>
+      </a></p>
+    <?php endif; ?>
   </section>
   <section class="section">
     <div class="section-head"><p class="eyebrow">Get in touch</p><h2>Send us a message.</h2></div>

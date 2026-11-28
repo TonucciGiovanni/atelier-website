@@ -7,14 +7,14 @@ $icons = [
 ];
 $links = [];
 foreach (atelier_social_networks() as $key => $name) {
-    $url = atelier_sanitize_social_url(get_theme_mod('atelier_social_' . $key, ''));
+    $url = atelier_social_url($key);
     if ($url !== '') { $links[$key] = ['url' => $url, 'name' => $name]; }
 }
 if (!$links) { return; }
 ?>
 <nav class="social-links" aria-label="Nusiq social profiles">
   <?php foreach ($links as $key => $link): ?>
-    <a href="<?php echo esc_url($link['url']); ?>" aria-label="<?php echo esc_attr($link['name']); ?>" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><?php echo $icons[$key]; ?></svg></a>
+    <a href="<?php echo esc_url($link['url']); ?>" aria-label="<?php echo esc_attr($link['name'] . ' (opens in a new tab)'); ?>" title="<?php echo esc_attr($link['name']); ?>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><?php echo $icons[$key]; ?></svg></a>
   <?php endforeach; ?>
 </nav>
 
