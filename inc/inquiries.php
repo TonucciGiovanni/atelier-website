@@ -275,7 +275,7 @@ function atelier_handle_inquiry(): void
         'USD',
         'GBP',
         'EUR',
-        'KES',
+        'ZAR',
     ];
 
     $currency = isset($_POST['currency'])

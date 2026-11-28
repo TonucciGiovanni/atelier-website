@@ -49,12 +49,12 @@ class Element extends Events {
   remove(){this.removed=true;}
   click(){if(!this.disabled)this.dispatch('click');}
 }
-function page({storage=new Map(),form=true,modal=false,blockedStorage=false,estimator=true,contact=false,code=source}={}){
+function page({storage=new Map(),form=true,modal=false,blockedStorage=false,estimator=true,contact=false,code=source,rates={USD:130.14,GBP:170.82,EUR:142.89,ZAR:7.48}}={}){
   const document=new Events();
   const window=new Events();
   const e=(data,text)=>new Element(document,data,text);
   const root=e({}), menu=e({}), nav=e({}), estimate=e({},'$400 – $500');
-  const currency=['USD','GBP','EUR','KES'].map(currency=>e({currency}));
+  const currency=['USD','GBP','EUR','ZAR'].map(currency=>e({currency}));
   const types=['website','commerce','redesign','mobile','seo','unsure'].map(type=>e({type}));
   const pages=['0','15000','30000'].map(pages=>e({pages}));
   const addons=[['copywriting','18000'],['seo','12000'],['marketing','18000']].map(([addonKey,addon])=>e({addonKey,addon}));
@@ -92,7 +92,7 @@ function page({storage=new Map(),form=true,modal=false,blockedStorage=false,esti
   window.history={replaceState(_state,_title,url){window.location.href=url;}};
   window.requestAnimationFrame=fn=>fn();
   window.setTimeout=fn=>fn();
-  window.atelierData={rates:{KES:1,USD:129.34,GBP:175.11,EUR:149.60}};
+  window.atelierData={rates};
   const localStorage={getItem(k){if(blockedStorage)throw Error('storage disabled');return storage.get(k)||null;},setItem(k,v){if(blockedStorage)throw Error('storage disabled');storage.set(k,String(v));}};
   vm.runInNewContext(code,{document,window,localStorage,URL,console});
   return {document,window,root,menu,nav,estimate,currency,types,pages,addons,typeSelect,currencySelect,estimateField,pageRangeField,addonsField,projectForm,submit,backdrop,dialog,close,work,stay,storage};
@@ -107,9 +107,9 @@ test('Fresh visitor defaults to USD and correct business starting estimate',()=>
   assert.equal(p.currency[0].getAttribute('aria-pressed'),'true');
   assert.equal(p.currency[1].getAttribute('aria-pressed'),'false');
 });
-test('GBP, EUR, KES and USD calculate the expected starting ranges',()=>{
+test('GBP, EUR, ZAR and USD calculate the expected starting ranges',()=>{
   const p=page();
-  for(const [i,expected] of [[1,'£300 – £375'],[2,'€350 – €425'],[3,'KSh 50,000 – KSh 62,500'],[0,'$400 – $500']]){
+  for(const [i,expected] of [[1,'£300 – £375'],[2,'€350 – €450'],[3,'R6,700 – R8,400'],[0,'$400 – $500']]){
     p.currency[i].click();
     assert.equal(p.estimate.textContent,expected);
     assert.equal(p.estimateField.value,expected);
@@ -126,11 +126,34 @@ test('Homepage selections carry to project form, including currency, pages and a
   const q=page({storage:p.storage});
   assert.equal(q.typeSelect.value,'E-commerce');
   assert.equal(q.currencySelect.value,'EUR');
-  assert.equal(q.estimate.textContent,'€1,325 – €1,650');
+  assert.equal(q.estimate.textContent,'€1,375 – €1,725');
   assert.equal(q.estimate.textContent,p.estimate.textContent);
   assert.equal(q.estimateField.value,p.estimate.textContent);
   assert.equal(q.pageRangeField.value,'7+ pages');
   assert.equal(q.addonsField.value,'Copywriting, SEO & Analytics');
+});
+test('Rand persists to the project form with correctly rounded scope totals',()=>{
+  const p=page({form:false});
+  p.types[1].click();
+  p.pages[2].click();
+  p.addons[0].click();
+  p.addons[1].click();
+  p.currency[3].click();
+  const q=page({storage:p.storage});
+  assert.equal(q.currencySelect.value,'ZAR');
+  assert.equal(q.estimate.textContent,'R26,100 – R32,600');
+  assert.equal(q.estimateField.value,p.estimate.textContent);
+});
+test('Retired KES browser preferences recover to USD',()=>{
+  const p=page({storage:new Map([['atelierCurrency','KES']])});
+  assert.equal(p.currencySelect.value,'USD');
+  assert.equal(p.storage.get('atelierCurrency'),'USD');
+  assert.equal(p.estimate.textContent,'$400 – $500');
+});
+test('Missing or invalid configured Rand rates use the verified snapshot fallback',()=>{
+  const p=page({rates:{ZAR:0}});
+  p.currency[3].click();
+  assert.equal(p.estimate.textContent,'R6,700 – R8,400');
 });
 test('Manual-scope types do not display stale estimates or page counts',()=>{
   const p=page();

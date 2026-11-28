@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-define('ATELIER_VERSION', '0.2.2');
+define('ATELIER_VERSION', '0.2.3');
 
 require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/inquiries.php';

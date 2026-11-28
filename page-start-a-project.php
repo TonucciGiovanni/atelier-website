@@ -59,7 +59,7 @@
     </label>
 </div>
   <label>Project type<select name="project_type"><option>Business Website</option><option>Website Redesign</option><option>E-commerce</option><option>Mobile App Development</option><option>SEO or Marketing</option><option>Not sure yet</option></select></label>
-  <label>Preferred currency<select name="currency"><option value="USD" selected>USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="KES">KES</option></select></label>
+  <label>Preferred currency<select name="currency"><option value="USD" selected>USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="ZAR">ZAR</option></select></label>
   <input type="hidden" name="estimate" data-estimate-field value="Not calculated">
   <input type="hidden" name="page_range" data-page-range-field value="1–3 pages">
 <input type="hidden" name="addons" data-addons-field value="None">

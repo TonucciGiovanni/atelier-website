@@ -25,18 +25,20 @@
   }
 
   const symbols={
-    KES:'KSh',
     USD:'$',
     GBP:'£',
-    EUR:'€'
+    EUR:'€',
+    ZAR:'R'
   };
 
   const roundSteps={
-    KES:500,
     USD:25,
     GBP:25,
-    EUR:25
+    EUR:25,
+    ZAR:100
   };
+
+  const defaultRates={USD:130.14,GBP:170.82,EUR:142.89,ZAR:7.48};
 
   const projectTypes={
     website:50000,
@@ -68,7 +70,7 @@
     marketing:'Launch Marketing'
   };
 
-  const supportedCurrencies=['USD','GBP','EUR','KES'];
+  const supportedCurrencies=['USD','GBP','EUR','ZAR'];
 
   const readPreference=function(key,fallback){
     try{
@@ -95,6 +97,7 @@
 
   if(!supportedCurrencies.includes(currency)){
     currency='USD';
+    writePreference('atelierCurrency',currency);
   }
 
   let projectType=readPreference('atelierProjectType','website');
@@ -123,18 +126,17 @@
     activeAddons=[];
   }
 
-  const format=function(kes,selectedCurrency){
-    if(selectedCurrency==='KES'){
-      return 'KSh '+(Math.ceil(kes/500)*500).toLocaleString('en-US');
-    }
-
+  const format=function(baseAmount,selectedCurrency){
     const rates=window.atelierData&&window.atelierData.rates
       ? window.atelierData.rates
       : {};
 
-    const rate=Number(rates[selectedCurrency])||1;
+    const configuredRate=Number(rates[selectedCurrency]);
+    const rate=Number.isFinite(configuredRate)&&configuredRate>0
+      ? configuredRate
+      : defaultRates[selectedCurrency];
     const step=roundSteps[selectedCurrency]||1;
-    const value=Math.ceil((kes/rate)/step)*step;
+    const value=Math.ceil((baseAmount/rate)/step)*step;
 
     return symbols[selectedCurrency]+value.toLocaleString('en-US');
   };
@@ -436,3 +438,4 @@
 
   
 })();
+

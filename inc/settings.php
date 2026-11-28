@@ -2,12 +2,20 @@
 if (!defined('ABSPATH')) { exit; }
 
 function atelier_default_rates(): array {
-    return ['KES' => 1, 'USD' => 129.34, 'GBP' => 175.11, 'EUR' => 149.60];
+    // Indicative CBK rates for 27 November 2026.
+    return ['USD' => 130.14, 'GBP' => 170.82, 'EUR' => 142.89, 'ZAR' => 7.48];
+}
+
+function atelier_default_rate_date(): string {
+    return '2026-11-27';
 }
 
 function atelier_currency_rates(): array {
     $rates = atelier_default_rates();
-    foreach (['USD', 'GBP', 'EUR'] as $currency) {
+    if (atelier_rate_settings_need_refresh()) {
+        return apply_filters('atelier_currency_rates', $rates);
+    }
+    foreach (array_keys($rates) as $currency) {
         $value = get_theme_mod('atelier_rate_' . strtolower($currency), $rates[$currency]);
         if (is_numeric($value) && (float) $value > 0 && is_finite((float) $value)) {
             $rates[$currency] = (float) $value;
@@ -28,11 +36,36 @@ function atelier_sanitize_rate_date($value): string {
             return $value;
         }
     }
-    return '2026-09-03';
+    return atelier_default_rate_date();
 }
 
+function atelier_rate_settings_need_refresh(): bool {
+    if (get_option('atelier_currency_snapshot') === atelier_default_rate_date()) {
+        return false;
+    }
+    $date = get_theme_mod('atelier_rate_date', '');
+    return !is_string($date) || $date !== atelier_sanitize_rate_date($date) || $date < atelier_default_rate_date();
+}
+
+function atelier_refresh_currency_settings(): void {
+    if (!current_user_can('manage_options') || get_option('atelier_currency_snapshot') === atelier_default_rate_date()) {
+        return;
+    }
+    if (atelier_rate_settings_need_refresh()) {
+        foreach (atelier_default_rates() as $currency => $rate) {
+            set_theme_mod('atelier_rate_' . strtolower($currency), $rate);
+        }
+        set_theme_mod('atelier_rate_date', atelier_default_rate_date());
+    }
+    update_option('atelier_currency_snapshot', atelier_default_rate_date(), false);
+}
+add_action('admin_init', 'atelier_refresh_currency_settings');
+
 function atelier_rate_date(): string {
-    return atelier_sanitize_rate_date(get_theme_mod('atelier_rate_date', '2026-09-03'));
+    if (atelier_rate_settings_need_refresh()) {
+        return atelier_default_rate_date();
+    }
+    return atelier_sanitize_rate_date(get_theme_mod('atelier_rate_date', atelier_default_rate_date()));
 }
 
 function atelier_social_networks(): array {
@@ -51,12 +84,11 @@ function atelier_sanitize_social_url($value): string {
 function atelier_customize(WP_Customize_Manager $customizer): void {
     $customizer->add_section('atelier_business_settings', ['title' => 'Nusiq settings', 'priority' => 160]);
     foreach (atelier_default_rates() as $currency => $default) {
-        if ($currency === 'KES') { continue; }
         $key = 'atelier_rate_' . strtolower($currency);
         $customizer->add_setting($key, ['default' => $default, 'sanitize_callback' => 'atelier_sanitize_rate']);
         $customizer->add_control($key, ['section' => 'atelier_business_settings', 'label' => 'KES per 1 ' . $currency, 'type' => 'number', 'input_attrs' => ['step' => '0.01', 'min' => '0.01']]);
     }
-    $customizer->add_setting('atelier_rate_date', ['default' => '2026-09-03', 'sanitize_callback' => 'atelier_sanitize_rate_date']);
+    $customizer->add_setting('atelier_rate_date', ['default' => atelier_default_rate_date(), 'sanitize_callback' => 'atelier_sanitize_rate_date']);
     $customizer->add_control('atelier_rate_date', ['section' => 'atelier_business_settings', 'label' => 'Exchange-rate date', 'description' => 'Use YYYY-MM-DD. Rates are configurable planning rates, not a live currency feed.', 'type' => 'text']);
     foreach (atelier_social_networks() as $key => $name) {
         $setting = 'atelier_social_' . $key;

@@ -11,7 +11,7 @@ function atelier_meta_description(): string {
             'services' => 'Explore web design, website redesign, development, e-commerce, mobile app development, SEO and marketing in three connected offers.',
             'process' => 'Discover our clear five-stage approach from the first conversation to design, development, launch and support.',
             'work' => 'Explore Nusiq work, independent projects, studio concepts and confidential contributions with clear context.',
-            'start-a-project' => 'Plan your project with an indicative estimate in USD, GBP, EUR or KES and share your requirements with Nusiq.',
+            'start-a-project' => 'Plan your project with an indicative estimate in USD, GBP, EUR or ZAR and share your requirements with Nusiq.',
             'contact' => 'Ask a question or share your goals directly with the Nusiq studio.',
             'insights' => 'Ideas and practical notes on digital design, development, content and marketing from Nusiq.',
             'privacy' => 'Learn how Nusiq handles information shared through its website and enquiry forms.',
