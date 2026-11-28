@@ -58,6 +58,7 @@ add_action(
 function atelier_render_inquiry_details_meta_box(WP_Post $post): void
 {
     $details = [
+        'Enquiry type' => get_post_meta($post->ID, '_atelier_inquiry_kind', true) ?: 'Project enquiry',
         'Email address' => get_post_meta(
             $post->ID,
             '_atelier_email',
@@ -156,13 +157,10 @@ function atelier_text_length(string $text): int
  */
 function atelier_redirect_inquiry(string $status): void
 {
-    $return_url = wp_get_referer();
-
-    if (!$return_url) {
-        $return_url = home_url('/start-a-project/');
-    }
-
-    $return_url = remove_query_arg('inquiry', $return_url);
+    $kind = isset($_POST['inquiry_kind']) && is_string($_POST['inquiry_kind'])
+        ? sanitize_key(wp_unslash($_POST['inquiry_kind']))
+        : 'project';
+    $return_url = atelier_page_url($kind === 'contact' ? 'contact' : 'start-a-project');
     $return_url = add_query_arg('inquiry', $status, $return_url);
 
     wp_safe_redirect($return_url);
@@ -174,6 +172,8 @@ function atelier_redirect_inquiry(string $status): void
  */
 function atelier_handle_inquiry(): void
 {
+    $is_contact = isset($_POST['inquiry_kind']) && is_string($_POST['inquiry_kind']) && sanitize_key(wp_unslash($_POST['inquiry_kind'])) === 'contact';
+    $inquiry_kind = $is_contact ? 'General enquiry' : 'Project enquiry';
     $nonce = isset($_POST['atelier_nonce'])
         ? sanitize_text_field(
             wp_unslash($_POST['atelier_nonce'])
@@ -342,24 +342,33 @@ function atelier_handle_inquiry(): void
         )
         : 'Not calculated';
 
+    if ($is_contact) {
+        $project_type = 'General enquiry';
+        $page_range = 'Not applicable';
+        $addons = 'None';
+        $currency = 'Not applicable';
+        $estimate = 'Not applicable';
+    }
+
     $post_id = wp_insert_post(
         [
             'post_type'    => 'atelier_inquiry',
             'post_status'  => 'private',
             'post_title'   => $name . ': '
-                . ($company !== '' ? $company : 'Project enquiry'),
+                . ($company !== '' ? $company : $inquiry_kind),
             'post_content' => $message,
         ],
         true
     );
 
-    if (is_wp_error($post_id)) {
+    if (is_wp_error($post_id) || !$post_id) {
         atelier_redirect_inquiry('error');
     }
 
     $consent_time = current_time('mysql');
 
     $metadata = [
+        '_atelier_inquiry_kind'        => $inquiry_kind,
         '_atelier_email'               => $email,
         '_atelier_company'             => $company,
         '_atelier_phone'               => $phone,
@@ -386,14 +395,15 @@ function atelier_handle_inquiry(): void
     );
 
     $notification_subject = sprintf(
-        'New Atelïer project enquiry from %s',
+        'New Atelïer %s from %s',
+        strtolower($inquiry_kind),
         $name
     );
 
     $notification_message = implode(
         "\n",
         [
-            'New Atelïer project enquiry',
+            'New Atelïer ' . strtolower($inquiry_kind),
             '',
             'Name: ' . $name,
             'Email: ' . $email,
@@ -407,7 +417,7 @@ function atelier_handle_inquiry(): void
             'Consent to respond: Yes',
             'Consent recorded at: ' . $consent_time,
             '',
-            'Project description:',
+            $is_contact ? 'Message:' : 'Project description:',
             $message,
         ]
     );

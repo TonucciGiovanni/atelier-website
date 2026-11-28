@@ -1,91 +1,8 @@
 <?php /* Template Name: Start a Project */ get_header(); ?>
-<main><section class="page-hero"><p class="eyebrow">05 · Start a Project</p><h1>Plan the right starting point.</h1><p>Build an indicative estimate, then send us the context needed for a useful first conversation.</p></section>
+<main id="main-content"><section class="page-hero page-hero--project"><p class="eyebrow">05 · Start a Project</p><h1>Plan the right starting point.</h1><p>Build an indicative estimate, then send us the context needed for a useful first conversation.</p></section>
 <?php get_template_part('template-parts/estimator'); ?>
 <section class="section"><div class="section-head"><p class="eyebrow">Project brief</p><h2>Tell us what you are building.</h2></div>
-<?php
-$inquiry_status = isset($_GET['inquiry'])
-    ? sanitize_key(wp_unslash($_GET['inquiry']))
-    : '';
-
-$clean_project_url = remove_query_arg('inquiry');
-?>
-
-<?php if ($inquiry_status === 'success'): ?>
-    <div class="inquiry-modal-backdrop" data-inquiry-modal>
-        <section
-            class="inquiry-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="inquiry-modal-title"
-            aria-describedby="inquiry-modal-description"
-            tabindex="-1"
-        >
-            <a
-                class="inquiry-modal-close"
-                href="<?php echo esc_url($clean_project_url); ?>"
-                data-inquiry-close
-                aria-label="Close confirmation"
-            >
-                ×
-            </a>
-
-            <div class="inquiry-modal-icon" aria-hidden="true">
-                ✓
-            </div>
-
-            <p class="eyebrow">Project brief received</p>
-
-            <h2 id="inquiry-modal-title">
-                Your project is now on our table.
-            </h2>
-
-            <p id="inquiry-modal-description">
-                Thank you. We have received your project details
-                and will review the scope before following up using
-                the contact information you provided.
-            </p>
-
-            <p class="inquiry-modal-next">
-                While we review it, you can explore selected work
-                or continue looking through this page.
-            </p>
-
-            <div class="button-row">
-                <a
-                    class="button primary"
-                    href="<?php echo esc_url(atelier_page_url('work')); ?>"
-                >
-                    Explore our work
-                </a>
-
-                <a
-                    class="button secondary"
-                    href="<?php echo esc_url($clean_project_url); ?>"
-                    data-inquiry-close
-                >
-                    Stay on this page
-                </a>
-            </div>
-        </section>
-    </div>
-<?php elseif ($inquiry_status === 'invalid'): ?>
-    <div class="notice error" role="alert" aria-live="assertive">
-        Please provide your name, a valid email address, consent to be
-        contacted, and a project description of at least 20 characters.
-    </div>
-
-<?php elseif ($inquiry_status === 'rate_limited'): ?>
-    <div class="notice error" role="alert" aria-live="assertive">
-        We received a recent submission from this connection. Please wait
-        one minute before sending another project brief.
-    </div>
-
-<?php elseif ($inquiry_status !== ''): ?>
-    <div class="notice error" role="alert" aria-live="assertive">
-        We could not save your brief. Please check the required fields
-        and try again.
-    </div>
-<?php endif; ?>
+<?php get_template_part('template-parts/inquiry-feedback', null, ['kind' => 'project']); ?>
 <form
     class="project-form"
     data-project-form
@@ -93,7 +10,7 @@ $clean_project_url = remove_query_arg('inquiry');
     action="<?php echo esc_url(admin_url('admin-post.php')); ?>"
 >
   <input type="hidden" name="action" value="atelier_inquiry"><?php wp_nonce_field('atelier_inquiry', 'atelier_nonce'); ?>
-  <label class="honeypot">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <input
     type="hidden"
     name="form_started"
@@ -190,5 +107,9 @@ $clean_project_url = remove_query_arg('inquiry');
 >
     Send my project brief
 </button>
-</form></section></main><?php get_footer(); ?>
+</form></section>
+<?php get_template_part('template-parts/faq'); ?>
+<?php get_template_part('template-parts/editor-content'); ?>
+</main><?php get_footer(); ?>
+
 

@@ -1,10 +1,13 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-define('ATELIER_VERSION', '0.1.2');
+define('ATELIER_VERSION', '0.2.0');
 
 require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/inquiries.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/policies.php';
+require_once get_template_directory() . '/inc/settings.php';
 
 function atelier_setup(): void {
     add_theme_support('title-tag');
@@ -21,8 +24,8 @@ function atelier_assets(): void {
     wp_enqueue_script('atelier-site', get_template_directory_uri() . '/assets/js/site.js', [], ATELIER_VERSION, true);
     wp_localize_script('atelier-site', 'atelierData', [
         'homeUrl' => home_url('/'),
-        'rates' => apply_filters('atelier_currency_rates', ['KES' => 1, 'USD' => 129.34, 'GBP' => 175.11, 'EUR' => 149.60]),
-        'rateDate' => '2026-09-03',
+        'rates' => atelier_currency_rates(),
+        'rateDate' => atelier_rate_date(),
     ]);
 }
 add_action('wp_enqueue_scripts', 'atelier_assets');
@@ -33,20 +36,42 @@ function atelier_body_classes(array $classes): array {
 }
 add_filter('body_class', 'atelier_body_classes');
 
-function atelier_create_core_pages(): void {
-    $pages = ['home' => 'Home', 'about' => 'About', 'services' => 'Services', 'process' => 'Process', 'work' => 'Work', 'start-a-project' => 'Start a Project', 'contact' => 'Contact', 'privacy' => 'Privacy', 'terms' => 'Terms'];
+function atelier_provision_pages(): bool {
+    $pages = ['home' => 'Home', 'about' => 'About', 'services' => 'Services', 'process' => 'Process', 'work' => 'Work', 'start-a-project' => 'Start a Project', 'contact' => 'Contact', 'privacy' => 'Privacy', 'terms' => 'Terms', 'cookies' => 'Cookies', 'insights' => 'Insights'];
+    $complete = true;
     foreach ($pages as $slug => $title) {
         if (!get_page_by_path($slug)) {
-            wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug]);
+            $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug], true);
+            if (is_wp_error($id) || !$id) {
+                $complete = false;
+            }
         }
     }
+    return $complete;
+}
+
+function atelier_create_core_pages(): void {
+    if (atelier_provision_pages()) {
+        update_option('atelier_content_schema', '2', false);
+    }
     $home = get_page_by_path('home');
-    if ($home) { update_option('show_on_front', 'page'); update_option('page_on_front', $home->ID); }
+    if ($home && !get_option('page_on_front')) { update_option('show_on_front', 'page'); update_option('page_on_front', $home->ID); }
     flush_rewrite_rules();
 }
 add_action('after_switch_theme', 'atelier_create_core_pages');
+
+function atelier_upgrade_content(): void {
+    if (!current_user_can('manage_options') || get_option('atelier_content_schema') === '2') {
+        return;
+    }
+    if (atelier_provision_pages()) {
+        update_option('atelier_content_schema', '2', false);
+    }
+}
+add_action('admin_init', 'atelier_upgrade_content');
 
 function atelier_page_url(string $slug): string {
     $page = get_page_by_path($slug);
     return $page ? get_permalink($page) : home_url('/' . $slug . '/');
 }
+

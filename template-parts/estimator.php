@@ -8,6 +8,7 @@
 <button type="button" data-addon="12000" data-addon-key="seo">SEO & Analytics</button>
 <button type="button" data-addon="18000" data-addon-key="marketing">Launch Marketing</button>   
   </div></fieldset>
-  <div class="estimate-result"><strong data-estimate aria-live="polite" aria-atomic="true">$400 – $500</strong><small>Indicative planning range · Final quotation follows a scope review.</small><a href="<?php echo esc_url(atelier_page_url('start-a-project')); ?>">Continue to the full project brief →</a></div>
+  <div class="estimate-result"><strong data-estimate aria-live="polite" aria-atomic="true">$400 – $500</strong><small>Indicative planning range · Final quotation follows a scope review.</small><small>Currency rates configured on <?php echo esc_html(atelier_rate_date()); ?>.</small><?php if (!is_page('start-a-project')): ?><a href="<?php echo esc_url(atelier_page_url('start-a-project')); ?>">Continue to the full project brief →</a><?php endif; ?></div>
 </div></section>
+
 

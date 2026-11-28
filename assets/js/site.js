@@ -5,10 +5,22 @@
   const navigation=document.querySelector('.site-nav');
 
   if(menuButton&&navigation){
-    menuButton.addEventListener('click',function(){
-      const open=navigation.classList.toggle('open');
+    const setMenu=function(open){
+      navigation.classList.toggle('open',open);
       menuButton.setAttribute('aria-expanded',String(open));
       menuButton.textContent=open?'Close':'Menu';
+    };
+    menuButton.addEventListener('click',function(){
+      setMenu(!navigation.classList.contains('open'));
+    });
+    navigation.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click',function(){setMenu(false);});
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape' && navigation.classList.contains('open')){
+        setMenu(false);
+        menuButton.focus();
+      }
     });
   }
 
@@ -313,7 +325,7 @@
 
       submitButton.disabled=true;
       submitButton.setAttribute('aria-busy','true');
-      submitButton.textContent='Sending your brief...';
+      submitButton.textContent=submitButton.dataset.loadingText||'Sending your brief...';
     });
 
     window.addEventListener(

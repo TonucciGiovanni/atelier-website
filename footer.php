@@ -8,10 +8,16 @@
     <a class="button light" href="<?php echo esc_url(atelier_page_url('contact')); ?>">Start a Conversation</a>
   </div>
 
+  <?php get_template_part('template-parts/social'); ?>
+
   <div class="footer-meta">
     <span>Working across borders · Staying close</span>
     <span>
+      <a href="<?php echo esc_url(atelier_page_url('insights')); ?>">Insights</a>
+      ·
       <a href="<?php echo esc_url(atelier_page_url('privacy')); ?>">Privacy</a>
+      ·
+      <a href="<?php echo esc_url(atelier_page_url('cookies')); ?>">Cookies</a>
       ·
       <a href="<?php echo esc_url(atelier_page_url('terms')); ?>">Terms</a>
     </span>
