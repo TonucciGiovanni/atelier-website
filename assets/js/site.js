@@ -30,14 +30,18 @@
     website:50000,
     commerce:135000,
     redesign:50000,
-    mobile:null
+    mobile:null,
+    seo:null,
+    unsure:null
   };
 
   const projectLabels={
     website:'Business Website',
     commerce:'E-commerce',
     redesign:'Website Redesign',
-    mobile:'Mobile App Development'
+    mobile:'Mobile App Development',
+    seo:'SEO or Marketing',
+    unsure:'Not sure yet'
   };
 
   const pageLabels={
@@ -54,19 +58,40 @@
 
   const supportedCurrencies=['USD','GBP','EUR','KES'];
 
-  let currency=localStorage.getItem('atelierCurrency')||'USD';
+  const readPreference=function(key,fallback){
+    try{
+      return localStorage.getItem(key)||fallback;
+    }catch(error){
+      return fallback;
+    }
+  };
+
+  const writePreference=function(key,value){
+    try{
+      localStorage.setItem(key,value);
+    }catch(error){
+      // The controls still work when browser storage is unavailable.
+    }
+  };
+
+  const setSelected=function(button,selected){
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  };
+
+  let currency=readPreference('atelierCurrency','USD');
 
   if(!supportedCurrencies.includes(currency)){
     currency='USD';
   }
 
-  let projectType=localStorage.getItem('atelierProjectType')||'website';
+  let projectType=readPreference('atelierProjectType','website');
 
   if(!Object.prototype.hasOwnProperty.call(projectTypes,projectType)){
     projectType='website';
   }
 
-  let pages=Number(localStorage.getItem('atelierPages')||'0');
+  let pages=Number(readPreference('atelierPages','0'));
 
   if(!Object.prototype.hasOwnProperty.call(pageLabels,String(pages))){
     pages=0;
@@ -75,7 +100,7 @@
   let activeAddons=[];
 
   try{
-    const savedAddons=JSON.parse(localStorage.getItem('atelierAddons')||'[]');
+    const savedAddons=JSON.parse(readPreference('atelierAddons','[]'));
 
     if(Array.isArray(savedAddons)){
       activeAddons=savedAddons.filter(function(key){
@@ -113,37 +138,30 @@
     };
 
     const update=function(){
+      const typeValue=projectTypes[projectType];
+      const needsScopeReview=typeValue===null;
+
       root.querySelectorAll('[data-currency]').forEach(function(button){
-        button.classList.toggle(
-          'active',
-          button.dataset.currency===currency
-        );
+        setSelected(button,button.dataset.currency===currency);
       });
 
       root.querySelectorAll('[data-type]').forEach(function(button){
-        button.classList.toggle(
-          'active',
-          button.dataset.type===projectType
-        );
+        setSelected(button,button.dataset.type===projectType);
       });
 
       root.querySelectorAll('[data-pages]').forEach(function(button){
-        button.classList.toggle(
-          'active',
-          button.dataset.pages===String(pages)
+        button.disabled=needsScopeReview;
+        setSelected(
+          button,
+          !needsScopeReview && button.dataset.pages===String(pages)
         );
       });
 
       root.querySelectorAll('[data-addon]').forEach(function(button){
-        button.classList.toggle(
-          'active',
-          activeAddons.includes(button.dataset.addonKey)
-        );
+        setSelected(button,activeAddons.includes(button.dataset.addonKey));
       });
 
-      const typeValue=projectTypes[projectType];
-
-      if(typeValue===null){
+      if(needsScopeReview){
         result.textContent='Scope review required';
       }else{
         let total=typeValue+pages;
@@ -173,7 +191,7 @@
       });
 
       document.querySelectorAll('[data-page-range-field]').forEach(function(field){
-        field.value=projectType==='mobile'
+        field.value=needsScopeReview
           ? 'Not applicable'
           : pageLabels[String(pages)];
       });
@@ -194,7 +212,7 @@
     root.querySelectorAll('[data-currency]').forEach(function(button){
       button.addEventListener('click',function(){
         currency=button.dataset.currency;
-        localStorage.setItem('atelierCurrency',currency);
+        writePreference('atelierCurrency',currency);
         update();
       });
     });
@@ -202,7 +220,7 @@
     root.querySelectorAll('[data-type]').forEach(function(button){
       button.addEventListener('click',function(){
         projectType=button.dataset.type;
-        localStorage.setItem('atelierProjectType',projectType);
+        writePreference('atelierProjectType',projectType);
         syncProjectTypeFields();
         update();
       });
@@ -211,7 +229,7 @@
     root.querySelectorAll('[data-pages]').forEach(function(button){
       button.addEventListener('click',function(){
         pages=Number(button.dataset.pages);
-        localStorage.setItem('atelierPages',String(pages));
+        writePreference('atelierPages',String(pages));
         update();
       });
     });
@@ -228,7 +246,7 @@
           activeAddons.push(key);
         }
 
-        localStorage.setItem(
+        writePreference(
           'atelierAddons',
           JSON.stringify(activeAddons)
         );
@@ -242,7 +260,7 @@
 
       select.addEventListener('change',function(){
         currency=select.value;
-        localStorage.setItem('atelierCurrency',currency);
+        writePreference('atelierCurrency',currency);
         update();
       });
     });
@@ -255,7 +273,7 @@
 
         if(matchingType){
           projectType=matchingType;
-          localStorage.setItem('atelierProjectType',projectType);
+          writePreference('atelierProjectType',projectType);
           update();
         }
       });
@@ -321,7 +339,16 @@
       'a[href],button:not([disabled])'
     );
 
+    let modalClosing=false;
+
     const closeInquiryModal=function(){
+      if(modalClosing){
+        return;
+      }
+
+      modalClosing=true;
+      document.removeEventListener('keydown',handleModalKeydown);
+      inquiryModalBackdrop.inert=true;
       inquiryModalBackdrop.classList.add('is-closing');
       document.body.classList.remove('inquiry-modal-open');
 
@@ -333,6 +360,14 @@
         document.title,
         cleanUrl.toString()
       );
+
+      const returnFocus=projectForm
+        ? projectForm.querySelector('[data-project-submit]')
+        : null;
+
+      if(returnFocus){
+        returnFocus.focus({preventScroll:true});
+      }
 
       window.setTimeout(function(){
         inquiryModalBackdrop.remove();
@@ -358,34 +393,33 @@
       }
     });
 
-    document.addEventListener('keydown',function(event){
+    function handleModalKeydown(event){
       if(event.key==='Escape'){
+        event.preventDefault();
         closeInquiryModal();
+        return;
       }
 
-      if(
-        event.key==='Tab' &&
-        focusableControls.length>0
-      ){
-        const firstControl=focusableControls[0];
-        const lastControl=
-          focusableControls[focusableControls.length-1];
-
-        if(
-          event.shiftKey &&
-          document.activeElement===firstControl
-        ){
-          event.preventDefault();
-          lastControl.focus();
-        }else if(
-          !event.shiftKey &&
-          document.activeElement===lastControl
-        ){
-          event.preventDefault();
-          firstControl.focus();
-        }
+      if(event.key!=='Tab' || focusableControls.length===0){
+        return;
       }
-    });
+
+      const firstControl=focusableControls[0];
+      const lastControl=focusableControls[focusableControls.length-1];
+      const active=document.activeElement;
+      const onDialog=active===inquiryModal;
+      const outsideDialog=!inquiryModal.contains(active);
+
+      if(event.shiftKey && (onDialog || outsideDialog || active===firstControl)){
+        event.preventDefault();
+        lastControl.focus();
+      }else if(!event.shiftKey && (onDialog || outsideDialog || active===lastControl)){
+        event.preventDefault();
+        firstControl.focus();
+      }
+    }
+
+    document.addEventListener('keydown',handleModalKeydown);
   }
 
   

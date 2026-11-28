@@ -306,3 +306,33 @@ a.work-card:focus-visible {
   transform: translateY(-4px);
   box-shadow: 0 18px 38px rgba(10, 10, 31, .16);
 }
+
+
+.currency-row>div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
+}
+.estimator fieldset,
+.field-grid>*{
+  min-width:0;
+}
+.currency-row button,
+.option-row button{
+  max-width:100%;
+  white-space:normal;
+}
+.option-row button:disabled{
+  opacity:.55;
+  cursor:default;
+}
+.estimate-result strong{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.inquiry-modal{
+  max-height:calc(100dvh - 48px);
+  overscroll-behavior:contain;
+}
