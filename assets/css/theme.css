@@ -501,7 +501,7 @@ a.work-card:focus-visible {
   .hero h1 em,.centered h2 em,.brand-promise em,.launch-kit h2 em,.site-footer h2 em{animation:none!important}
 }
 
-/* Nusiq's ring mark pulses outward on deliberate interaction. */
+/* Nusiq's ring mark moves in a continuous, staggered wave on interaction. */
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -523,21 +523,23 @@ a.work-card:focus-visible {
   transform-origin: center;
 }
 .wordmark:is(:hover,:focus-visible) .ripple-dot {
-  animation: nusiq-core-pulse 760ms ease-in-out both;
+  animation: nusiq-core-pulse 2400ms ease-in-out infinite;
 }
 .wordmark:is(:hover,:focus-visible) .ripple-ring {
-  animation: nusiq-ripple 880ms cubic-bezier(.25,.7,.25,1) both;
+  animation: nusiq-ripple 2400ms ease-in-out infinite;
 }
-.wordmark:is(:hover,:focus-visible) .ripple-ring-inner { animation-delay: 100ms; }
-.wordmark:is(:hover,:focus-visible) .ripple-ring-middle { animation-delay: 200ms; }
-.wordmark:is(:hover,:focus-visible) .ripple-ring-outer { animation-delay: 300ms; }
+.wordmark:is(:hover,:focus-visible) .ripple-ring-inner { animation-delay: 80ms; }
+.wordmark:is(:hover,:focus-visible) .ripple-ring-middle { animation-delay: 320ms; }
+.wordmark:is(:hover,:focus-visible) .ripple-ring-outer { animation-delay: 560ms; }
 @keyframes nusiq-core-pulse {
   0%,100% { transform: scale(1); opacity: 1; }
-  40% { transform: scale(1.35); opacity: .78; }
+  28% { transform: scale(1.24); opacity: .9; }
+  70% { transform: scale(.88); opacity: 1; }
 }
 @keyframes nusiq-ripple {
   0%,100% { transform: scale(1); opacity: 1; }
-  42% { transform: scale(1.1); opacity: .58; }
+  30% { transform: scale(1.14); opacity: .84; }
+  72% { transform: scale(.9); opacity: 1; }
 }
 @media (max-width:600px) {
   .nusiq-brandmark { width: 32px; height: 32px; }
