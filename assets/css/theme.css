@@ -549,4 +549,62 @@ a.work-card:focus-visible {
   .wordmark:is(:hover,:focus-visible) .ripple-dot { animation: none !important; }
 }
 
+.currency-row button[data-currency-label] {
+  position: relative;
+}
+.currency-row button[data-currency-label]::after {
+  content: attr(data-currency-label);
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 160px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(10,10,31,.14);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+.currency-row button[data-currency-label]:first-child::after {
+  left: 0;
+  transform: none;
+}
+.currency-row button[data-currency-label]:last-child::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.currency-row button[data-currency-label]:is(:hover,:focus-visible)::after {
+  visibility: visible;
+  opacity: 1;
+}
+@media (hover:none) {
+  .currency-row button[data-currency-label]:focus::after {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@media (max-width:600px) {
+  .currency-row>div { position: relative; }
+  .currency-row button[data-currency-label] { position: static; }
+  .currency-row button[data-currency-label]::after,
+  .currency-row button[data-currency-label]:last-child::after {
+    left: 0;
+    right: auto;
+    max-width: 100%;
+    transform: none;
+  }
+}
+
 

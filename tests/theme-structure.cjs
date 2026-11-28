@@ -53,7 +53,10 @@ for (const marker of ['wp_verify_nonce','wp_insert_post','wp_mail(','_atelier_co
 assert(read('page-contact.php').includes('name="inquiry_kind" value="contact"'));
 console.log('PASS  Both forms share required fields, feedback and private enquiry handling');
 
-assert(read('template-parts/estimator.php').includes("['USD','GBP','EUR','ZAR']"));
+const estimatorTemplate = read('template-parts/estimator.php');
+assert(estimatorTemplate.includes("['USD' => 'US Dollar', 'GBP' => 'British Pound', 'EUR' => 'Euro', 'ZAR' => 'South African Rand']"));
+assert(estimatorTemplate.includes('data-currency-label=') && estimatorTemplate.includes('aria-label='));
+assert(read('assets/css/theme.css').includes('content: attr(data-currency-label)'));
 assert(read('page-start-a-project.php').includes('value="ZAR">ZAR</option>'));
 assert(!read('page-start-a-project.php').includes('value="KES"'));
 assert(!read('template-parts/estimator.php').includes("'KES'"));
@@ -73,8 +76,8 @@ assert(read('template-parts/work.php').includes('Illustrative image'));
 assert(read('template-parts/work.php').includes('atelier_project_classification'));
 assert(!/\bNairobi\b|\bKenya\b/i.test(all),'Location-specific copy found');
 assert(!all.includes('—'),'Em dash found in PHP templates or copy');
-assert(read('functions.php').includes("ATELIER_VERSION', '0.2.3'"));
-assert(read('style.css').includes('Version: 0.2.3'));
+assert(read('functions.php').includes("ATELIER_VERSION', '0.2.4'"));
+assert(read('style.css').includes('Version: 0.2.4'));
 console.log('PASS  Location-neutral copy, portfolio transparency, accessibility and version');
 
 assert(read('header.php').includes('aria-label="Nusiq home"'));
