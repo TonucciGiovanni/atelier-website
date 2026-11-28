@@ -4,7 +4,7 @@ $titles = ['privacy' => 'Privacy Policy', 'cookies' => 'Cookies & Browser Storag
 $page = get_queried_object();
 ?>
 <main id="main-content" class="section content-page policy-page">
-  <p class="eyebrow">Atelïer · Website Information</p>
+  <p class="eyebrow">Nusiq · Website Information</p>
   <h1><?php echo esc_html($titles[$kind] ?? 'Website Information'); ?></h1>
   <div class="entry-content">
     <?php if ($page instanceof WP_Post && trim($page->post_content) !== ''): ?>
@@ -17,3 +17,4 @@ $page = get_queried_object();
     <?php endif; ?>
   </div>
 </main>
+

@@ -49,7 +49,7 @@ function atelier_sanitize_social_url($value): string {
 }
 
 function atelier_customize(WP_Customize_Manager $customizer): void {
-    $customizer->add_section('atelier_business_settings', ['title' => 'Atelïer settings', 'priority' => 160]);
+    $customizer->add_section('atelier_business_settings', ['title' => 'Nusiq settings', 'priority' => 160]);
     foreach (atelier_default_rates() as $currency => $default) {
         if ($currency === 'KES') { continue; }
         $key = 'atelier_rate_' . strtolower($currency);
@@ -65,3 +65,4 @@ function atelier_customize(WP_Customize_Manager $customizer): void {
     }
 }
 add_action('customize_register', 'atelier_customize');
+

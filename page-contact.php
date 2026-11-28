@@ -22,11 +22,12 @@
         <label>Phone or WhatsApp<input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
       </div>
       <label for="contact-message">Your message<textarea id="contact-message" name="message" rows="6" required minlength="20" maxlength="3000" aria-describedby="contact-message-help" placeholder="Tell us how we can help."></textarea><small class="field-help" id="contact-message-help">Provide at least 20 characters. Please do not include passwords or other sensitive information.</small></label>
-      <label class="consent-field"><input type="checkbox" name="consent" value="1" required><span>I agree that Atelïer may use these details to respond to my enquiry. Read our <a href="<?php echo esc_url(atelier_page_url('privacy')); ?>">Privacy Policy</a>.</span></label>
+      <label class="consent-field"><input type="checkbox" name="consent" value="1" required><span>I agree that Nusiq may use these details to respond to my enquiry. Read our <a href="<?php echo esc_url(atelier_page_url('privacy')); ?>">Privacy Policy</a>.</span></label>
       <button class="button primary" type="submit" data-project-submit data-loading-text="Sending your message…">Send my message</button>
     </form>
   </section>
   <?php get_template_part('template-parts/editor-content'); ?>
 </main><?php get_footer(); ?>
+
 
 

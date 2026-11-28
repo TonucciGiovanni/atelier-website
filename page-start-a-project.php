@@ -93,7 +93,7 @@
     >
 
     <span>
-        I agree that Atelïer may use these details to respond
+        I agree that Nusiq may use these details to respond
         to my enquiry. Read our
         <a href="<?php echo esc_url(atelier_page_url('privacy')); ?>">
             Privacy Policy
@@ -111,5 +111,6 @@
 <?php get_template_part('template-parts/faq'); ?>
 <?php get_template_part('template-parts/editor-content'); ?>
 </main><?php get_footer(); ?>
+
 
 

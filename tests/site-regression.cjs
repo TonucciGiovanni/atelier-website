@@ -75,7 +75,7 @@ function page({storage=new Map(),form=true,modal=false,blockedStorage=false,esti
   for(const addon of addons)root.matches.set('[data-addon-key="'+addon.dataset.addonKey+'"]',[addon]);
   document.body=e();
   document.activeElement=document.body;
-  document.title='Atelïer';
+  document.title='Nusiq';
   const selectors=new Map([
     ['.menu-toggle',[menu]],['.site-nav',[nav]],['[data-estimator]',estimator?[root]:[]],
     ['select[name="project_type"]',form?[typeSelect]:[]],
@@ -218,3 +218,4 @@ test('Mobile menu closes with Escape and restores focus',()=>{
   assert.equal(p.document.activeElement,p.menu);
 });
 console.log(passed+' automated JavaScript regression checks passed.');
+

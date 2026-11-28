@@ -21,7 +21,7 @@
   </div>
 </section>
 
-  <section class="brand-promise" aria-label="Atelïer brand promise">
+  <section class="brand-promise" aria-label="Nusiq brand promise">
     <p>
       <span>Close enough to stay connected.</span>
       <em>Skilled enough to move the work.</em>
@@ -29,14 +29,14 @@
   </section>
 
  <section class="section white centered">
-  <p class="eyebrow">01 · About Atelïer</p>
+  <p class="eyebrow">01 · About Nusiq</p>
 
   <h2>
     Every business has its own story.
     <em>Its digital presence should feel like it.</em>
   </h2>
 
-  <p>Atelïer brings design, development, content and marketing into one connected practice. The result is thoughtful work that feels true to the business behind it.</p>
+  <p>Nusiq brings design, development, content and marketing into one connected practice. The result is thoughtful work that feels true to the business behind it.</p>
 
   <p>Wherever you are, conversations stay personal, progress stays visible and the right people stay close to the work.</p>
 
@@ -61,7 +61,7 @@
       <p class="eyebrow teal">A Connected Starting Point</p>
 
       <h2>
-        The Atelïer <em>Launch Kit.</em>
+        The Nusiq <em>Launch Kit.</em>
       </h2>
 
       <p>For businesses preparing to launch or refresh their digital presence. We bring the website, messaging, search foundations and launch content into one coordinated project.</p>
@@ -87,5 +87,6 @@
   <?php get_template_part('template-parts/editor-content'); ?>
 </main>
 <?php get_footer(); ?>
+
 
 

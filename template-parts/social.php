@@ -12,8 +12,9 @@ foreach (atelier_social_networks() as $key => $name) {
 }
 if (!$links) { return; }
 ?>
-<nav class="social-links" aria-label="Atelïer social profiles">
+<nav class="social-links" aria-label="Nusiq social profiles">
   <?php foreach ($links as $key => $link): ?>
     <a href="<?php echo esc_url($link['url']); ?>" aria-label="<?php echo esc_attr($link['name']); ?>" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><?php echo $icons[$key]; ?></svg></a>
   <?php endforeach; ?>
 </nav>
+

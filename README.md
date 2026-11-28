@@ -1,18 +1,20 @@
-# Atelïer WordPress theme
+# Nusiq WordPress theme
 
-Custom lightweight WordPress theme for the Atelïer digital studio. It retains the approved lighter interface, three connected service groups, seven services, selected work, project planner, and private enquiry workflow.
+Custom lightweight WordPress theme for the Nusiq digital studio. It retains the approved lighter interface, three connected service groups, seven services, selected work, project planner, and private enquiry workflow.
 
 ## Local development (Phase 7)
 
 - Work on `develop`. Reserve `main` for a tested release.
-- In LocalWP, run WordPress with the Atelïer theme active. The theme folder should be the Git working copy inside `wp-content/themes/` (or the local copy must be synchronized into that folder).
+- In LocalWP, run WordPress with the Nusiq theme active. The theme folder should be the Git working copy inside `wp-content/themes/` (or the local copy must be synchronized into that folder).
 - Pull with `git pull --ff-only origin develop` after confirming the working tree is clean. Restart or refresh LocalWP as needed.
 - After updating from an earlier version, open WordPress Admin once as an administrator. The theme provisions missing core pages, including Cookies and Insights, without replacing existing pages, projects or their content. Existing front-page configuration is retained. Check Settings → Reading and Settings → Permalinks.
+- The public brand is Nusiq. Existing theme-folder names, repository name, text domain, custom post types and internal keys remain unchanged for compatibility with existing WordPress data. Opening WordPress Admin updates a recognized legacy site title to Nusiq. Check Settings → General for the site title and review any previously entered page, portfolio or insight copy for references to the former brand.
+- The header uses the original three-ring Nusiq mark, with a staggered outward pulse on hover and keyboard focus. Reduced-motion preferences are respected. The included SVG is also the fallback favicon when no custom WordPress Site Icon is configured.
 - Use Pages to add optional editor content to the existing designed sections. Existing Privacy, Terms and Cookies page content overrides the starter policy text if nonempty.
 - Use Work to manage published portfolio entries. Supply a title, excerpt, full case study and approved featured image. Use `atelier_classification` (or the earlier `_atelier_classification`) for an honest project label, and use Order to control display. An illustrative fallback image is labelled as such; it is not an actual project screenshot. No confidential client material should be published without permission.
 - Use Services to override a service description: create a service with the exact name of one of the seven services (Web Design, Website Redesign, Web Development, E-commerce, Mobile App Development, SEO, Marketing), and publish a short excerpt. The approved three-group structure remains unchanged.
 - Use Posts for real insights. The home Insights section remains hidden when there are no published articles other than the WordPress sample post. Add genuine testimonials through the page editor only when approved for publication.
-- Use Appearance → Customize → Atelïer settings to update indicative exchange rates (KES per unit of USD, GBP and EUR) and their date, and to add approved public social profile URLs. Empty social links are hidden. The stored rates are configurable planning rates rather than a live exchange-rate feed.
+- Use Appearance → Customize → Nusiq settings to update indicative exchange rates (KES per unit of USD, GBP and EUR) and their date, and to add approved public social profile URLs. Empty social links are hidden. The stored rates are configurable planning rates rather than a live exchange-rate feed.
 - The project and general contact forms use the same private Enquiries records and `wp_mail` notification workflow. The administrator email is configured in WordPress, not exposed in the page templates.
 
 ## Phase 8: local release checks
@@ -83,4 +85,5 @@ Original generated editorial assets created for the theme under `assets/images/`
 - `service-grow.webp`: conceptual marketing/analytics planning materials.
 - `studio-share.jpg`: resized social-preview derivative of the studio hero.
 
-These are illustrative visual assets, not photographs of Atelïer personnel or evidence of client deliverables. The web assets are optimized for local hosting and do not need a remote image service.
+These are illustrative visual assets, not photographs of Nusiq personnel or evidence of client deliverables. The web assets are optimized for local hosting and do not need a remote image service.
+

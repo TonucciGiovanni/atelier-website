@@ -21,10 +21,11 @@ function atelier_policy_sections(string $kind): array {
         ];
     }
     return [
-        'Using this website' => 'This website introduces Atelïer and provides information about our services, work and project process. The information is intended to help you decide whether to start a conversation.',
+        'Using this website' => 'This website introduces Nusiq and provides information about our services, work and project process. The information is intended to help you decide whether to start a conversation.',
         'Estimates and quotations' => 'The Project Planner shows indicative planning ranges. They are not fixed quotations or a commitment to deliver a specific scope, and displayed currency conversions are approximate. A final quotation and delivery arrangement will follow a review of the requirements.',
         'Working together' => 'A project begins only after we agree on its scope, responsibilities, price and timeline. The details of any engagement, payment, deliverables, intellectual property and support will be set out in the relevant project agreement.',
         'Portfolio and website content' => 'Portfolio entries are described according to their real status. Studio concepts and independent work are not presented as commissioned client projects. Confidential contributions do not disclose protected client information. Please obtain permission before reusing protected content or imagery.',
         'Questions' => 'If you have a question about these terms or a potential project, use the Contact page to get in touch.',
     ];
 }
+

@@ -395,7 +395,7 @@ function atelier_handle_inquiry(): void
     );
 
     $notification_subject = sprintf(
-        'New Atelïer %s from %s',
+        'New Nusiq %s from %s',
         strtolower($inquiry_kind),
         $name
     );
@@ -403,7 +403,7 @@ function atelier_handle_inquiry(): void
     $notification_message = implode(
         "\n",
         [
-            'New Atelïer ' . strtolower($inquiry_kind),
+            'New Nusiq ' . strtolower($inquiry_kind),
             '',
             'Name: ' . $name,
             'Email: ' . $email,
@@ -451,3 +451,4 @@ add_action(
     'admin_post_atelier_inquiry',
     'atelier_handle_inquiry'
 );
+

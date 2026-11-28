@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-define('ATELIER_VERSION', '0.2.0');
+define('ATELIER_VERSION', '0.2.1');
 
 require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/inquiries.php';
@@ -70,8 +70,28 @@ function atelier_upgrade_content(): void {
 }
 add_action('admin_init', 'atelier_upgrade_content');
 
+function atelier_update_brand_name(): void {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+    $legacy_names = ['atelïer', 'atelier', 'atelïer studio', 'atelier studio', 'atelïer website', 'atelier website', 'atelier-website'];
+    $name = strtolower(trim((string) get_option('blogname')));
+    if (in_array($name, $legacy_names, true)) {
+        update_option('blogname', 'Nusiq');
+    }
+}
+add_action('admin_init', 'atelier_update_brand_name');
+
+function atelier_default_brand_icon(): void {
+    if (!has_site_icon()) {
+        echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(get_template_directory_uri() . '/assets/images/nusiq-ripple.svg') . '">' . "\n";
+    }
+}
+add_action('wp_head', 'atelier_default_brand_icon');
+
 function atelier_page_url(string $slug): string {
     $page = get_page_by_path($slug);
     return $page ? get_permalink($page) : home_url('/' . $slug . '/');
 }
+
 

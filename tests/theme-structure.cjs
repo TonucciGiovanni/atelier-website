@@ -67,7 +67,22 @@ assert(read('template-parts/work.php').includes('Illustrative image'));
 assert(read('template-parts/work.php').includes('atelier_project_classification'));
 assert(!/\bNairobi\b|\bKenya\b/i.test(all),'Location-specific copy found');
 assert(!all.includes('—'),'Em dash found in PHP templates or copy');
-assert(read('functions.php').includes("ATELIER_VERSION', '0.2.0'"));
-assert(read('style.css').includes('Version: 0.2.0'));
+assert(read('functions.php').includes("ATELIER_VERSION', '0.2.1'"));
+assert(read('style.css').includes('Version: 0.2.1'));
 console.log('PASS  Location-neutral copy, portfolio transparency, accessibility and version');
-console.log('Seven theme structure checks passed.');
+
+assert(read('header.php').includes('aria-label="Nusiq home"'));
+assert(read('header.php').includes('class="wordmark-name">Nusiq'));
+assert(read('header.php').includes('template-parts/brandmark'));
+const mark = read('template-parts/brandmark.php');
+assert.equal((mark.match(/class="ripple-ring ripple-ring-/g)||[]).length,3);
+assert(mark.includes('class="ripple-dot"'));
+assert(fs.existsSync(path.join(root,'assets/images/nusiq-ripple.svg')));
+const css = read('assets/css/theme.css');
+assert(css.includes('nusiq-ripple') && css.includes(':hover,:focus-visible') && css.includes('prefers-reduced-motion:reduce'));
+assert(read('functions.php').includes("update_option('blogname', 'Nusiq')"));
+assert(read('style.css').includes('Theme Name: Nusiq Studio'));
+assert(read('inc/seo.php').includes('content="Nusiq"'));
+console.log('PASS  Nusiq branding, animated ripple mark, favicon and compatible title update');
+console.log('Eight theme structure checks passed.');
+

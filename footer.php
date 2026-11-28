@@ -21,10 +21,11 @@
       ·
       <a href="<?php echo esc_url(atelier_page_url('terms')); ?>">Terms</a>
     </span>
-    <span>© <?php echo esc_html(wp_date('Y')); ?> Atelïer</span>
+    <span>© <?php echo esc_html(wp_date('Y')); ?> Nusiq</span>
   </div>
 </footer>
 
 <?php wp_footer(); ?>
 </body>
 </html>
+

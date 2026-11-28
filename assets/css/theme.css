@@ -501,3 +501,50 @@ a.work-card:focus-visible {
   .hero h1 em,.centered h2 em,.brand-promise em,.launch-kit h2 em,.site-footer h2 em{animation:none!important}
 }
 
+/* Nusiq's ring mark pulses outward on deliberate interaction. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.wordmark .wordmark-name { color: var(--ink); }
+.nusiq-brandmark {
+  display: block;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+}
+.nusiq-brandmark .ripple-ring,
+.nusiq-brandmark .ripple-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wordmark:is(:hover,:focus-visible) .ripple-dot {
+  animation: nusiq-core-pulse 760ms ease-in-out both;
+}
+.wordmark:is(:hover,:focus-visible) .ripple-ring {
+  animation: nusiq-ripple 880ms cubic-bezier(.25,.7,.25,1) both;
+}
+.wordmark:is(:hover,:focus-visible) .ripple-ring-inner { animation-delay: 100ms; }
+.wordmark:is(:hover,:focus-visible) .ripple-ring-middle { animation-delay: 200ms; }
+.wordmark:is(:hover,:focus-visible) .ripple-ring-outer { animation-delay: 300ms; }
+@keyframes nusiq-core-pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.35); opacity: .78; }
+}
+@keyframes nusiq-ripple {
+  0%,100% { transform: scale(1); opacity: 1; }
+  42% { transform: scale(1.1); opacity: .58; }
+}
+@media (max-width:600px) {
+  .nusiq-brandmark { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .wordmark:is(:hover,:focus-visible) .ripple-ring,
+  .wordmark:is(:hover,:focus-visible) .ripple-dot { animation: none !important; }
+}
+
+

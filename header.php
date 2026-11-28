@@ -9,7 +9,10 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Atelïer home">Atel<span>ï</span>er</a>
+  <a class="wordmark" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Nusiq home">
+    <?php get_template_part('template-parts/brandmark'); ?>
+    <span class="wordmark-name">Nusiq</span>
+  </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
   <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
     <?php foreach (['about' => 'About', 'services' => 'Services', 'process' => 'Process', 'work' => 'Work', 'start-a-project' => 'Start a Project', 'contact' => 'Contact'] as $slug => $label): ?>
@@ -17,5 +20,6 @@
     <?php endforeach; ?>
   </nav>
 </header>
+
 
 
